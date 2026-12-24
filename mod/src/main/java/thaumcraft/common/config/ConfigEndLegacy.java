@@ -211,7 +211,7 @@ public final class ConfigEndLegacy {
                         .add(Aspect.VOID, 6)
                         .add(Aspect.EARTH, 4)
                         .add(Aspect.GREED, 3),
-                6, 2, 1,
+                6, 3, 1,
                 new ItemStack(ConfigBlocks.blockCosmeticSolid, 1, 11))
                 .setPages(
                         new ResearchPage("tc.research_page.END_SPIRES.1"),

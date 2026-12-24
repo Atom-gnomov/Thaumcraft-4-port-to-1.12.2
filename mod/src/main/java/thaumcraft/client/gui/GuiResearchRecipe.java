@@ -54,6 +54,7 @@ public class GuiResearchRecipe extends GuiScreen {
     private final double guiMapX;
     private final double guiMapY;
     private final FontRenderer researchFontRenderer;
+    private BookTextWrapper textWrapper;
     private ResearchPage[] pages;
     private int page;
     private int maxPages;
@@ -70,6 +71,12 @@ public class GuiResearchRecipe extends GuiScreen {
         Minecraft minecraft = Minecraft.getMinecraft();
         this.researchFontRenderer = new FontRenderer(minecraft.gameSettings,
                 new ResourceLocation("minecraft", "textures/font/ascii.png"), minecraft.getTextureManager(), true);
+        try (net.minecraft.client.resources.IResource glyphs = minecraft.getResourceManager()
+                .getResource(new ResourceLocation("minecraft", "font/glyph_sizes.bin"))) {
+            this.textWrapper = BookTextWrapper.read(glyphs.getInputStream());
+        } catch (IOException ignored) {
+            // Нет файла глифов: остаётся ванильный перенос.
+        }
         ResearchPage[] sourcePages = research == null || research.getPages() == null ? new ResearchPage[0] : research.getPages();
         List<ResearchPage> visiblePages = new ArrayList<ResearchPage>();
         EntityPlayer player = minecraft.player;
@@ -560,7 +567,9 @@ public class GuiResearchRecipe extends GuiScreen {
     private int drawMarkupText(String text, int x, int y, int width) {
         List<String> inserts = new ArrayList<String>();
         String formatted = this.prepareMarkupText(text, inserts);
-        List<String> lines = this.researchFontRenderer.listFormattedStringToWidth(formatted, width);
+        List<String> lines = this.textWrapper == null
+                ? this.researchFontRenderer.listFormattedStringToWidth(formatted, width)
+                : this.textWrapper.wrap(formatted, width);
         for (String line : lines) {
             int insertion = this.markupInsertionIndex(line, inserts.size());
             if (insertion < 0) {

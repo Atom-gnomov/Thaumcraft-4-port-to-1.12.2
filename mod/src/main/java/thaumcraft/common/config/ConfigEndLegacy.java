@@ -59,6 +59,7 @@ public final class ConfigEndLegacy {
                 new ItemStack(Items.DRAGON_BREATH))
                 .setPages(
                         new ResearchPage("tc.research_page.ASCENSION.1"),
+                        new ResearchPage("tc.research_page.ASCENSION.2"),
                         new ResearchPage(ConfigResearch.recipeInfusion("WingsAscension")))
                 .setParents("SOARING")
                 .setParentsHidden("DRACONIC_SECRETS")

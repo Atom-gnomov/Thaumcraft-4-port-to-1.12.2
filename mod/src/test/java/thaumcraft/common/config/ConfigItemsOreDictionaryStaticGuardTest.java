@@ -15,8 +15,14 @@ public class ConfigItemsOreDictionaryStaticGuardTest {
     public void configItemsKeepsReferenceOreDictionaryRegistrationBaseline() throws IOException {
         String source = readFile("src/main/java/thaumcraft/common/config/ConfigItems.java");
 
-        assertTrue("ConfigItems.init must keep ore dictionary registration hook",
-                source.contains("registerOreDictionary();"));
+        // До регистрации предметов стек блока пустой, и Forge отбрасывает запись.
+        String mod = readFile("src/main/java/thaumcraft/common/Thaumcraft.java");
+        int blocks = mod.indexOf("ConfigBlocks.registerItemBlocks(event.getRegistry());");
+        int ores = mod.indexOf("ConfigItems.registerOreDictionary();");
+        assertTrue("Ore dictionary must be filled after the item blocks are registered",
+                blocks >= 0 && ores > blocks);
+        assertTrue("ConfigItems.init must not fill the ore dictionary itself",
+                !source.contains("        registerOreDictionary();"));
         assertTrue("ConfigItems must keep reference ore dictionary aliases for nuggets and thaumic ingots",
                 source.contains("OreDictionary.registerOre(\"nuggetCopper\", new ItemStack(itemNugget, 1, 1));")
                         && source.contains("OreDictionary.registerOre(\"nuggetTin\", new ItemStack(itemNugget, 1, 2));")

@@ -1291,7 +1291,6 @@ public class ConfigItems {
         allItems.add(itemGolemDecoration);
 
         ThaumcraftSixCompatibility.initItemAliases();
-        registerOreDictionary();
     }
 
     public static Item[] getAllItems() {
@@ -1344,7 +1343,11 @@ public class ConfigItems {
         }
     }
 
-    private static void registerOreDictionary() {
+    /**
+     * Вызывать только после регистрации предметов: у блока без ItemBlock стек
+     * пустой, и Forge отбрасывает запись (терялись руды, брёвна, саженцы).
+     */
+    public static void registerOreDictionary() {
         OreDictionary.registerOre("oreCinnabar", new ItemStack(ConfigBlocks.blockCustomOre, 1, 0));
         OreDictionary.registerOre("oreInfusedAir", new ItemStack(ConfigBlocks.blockCustomOre, 1, 1));
         OreDictionary.registerOre("oreInfusedFire", new ItemStack(ConfigBlocks.blockCustomOre, 1, 2));

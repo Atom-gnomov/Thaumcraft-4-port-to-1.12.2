@@ -1,19 +1,20 @@
 package thaumcraft.common.items;
 
-import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.NonNullList;
 import net.minecraft.world.World;
-import net.minecraft.entity.player.EntityPlayer;
+import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.lib.CreativeTabThaumcraft;
 
 public class ItemZombieBrain extends ItemFood {
 
     public ItemZombieBrain() {
-        super(2, 0.1f, false);
+        super(4, 0.2F, true);
+        this.setPotionEffect(new PotionEffect(MobEffects.HUNGER, 600, 0), 0.8F);
         this.setHasSubtypes(false);
         this.setMaxDamage(0);
         this.setMaxStackSize(64);
@@ -21,10 +22,15 @@ public class ItemZombieBrain extends ItemFood {
     }
 
     @Override
-    protected void onFoodEaten(ItemStack stack, World world, EntityPlayer player) {
-        if (!world.isRemote) {
-            player.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, 200, 0));
-            player.addPotionEffect(new PotionEffect(MobEffects.HUNGER, 200, 0));
+    public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase eater) {
+        if (!world.isRemote && eater instanceof EntityPlayerMP) {
+            EntityPlayerMP player = (EntityPlayerMP) eater;
+            if (world.rand.nextFloat() < 0.1F) {
+                Thaumcraft.addStickyWarpToPlayer(player, 1);
+            } else {
+                Thaumcraft.addWarpToPlayer(player, 1 + world.rand.nextInt(3), true);
+            }
         }
+        return super.onItemUseFinish(stack, world, eater);
     }
 }

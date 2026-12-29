@@ -15,8 +15,8 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import thaumcraft.api.ThaumcraftApiHelper;
@@ -79,48 +79,48 @@ public final class WarpEvents {
                 if (eff > 0) {
                     if (eff <= 4) {
                         grantResearch(player, 1);
-                        player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.3")));
+                        whisper(player, "warp.text.3");
                     } else if (eff > 8) {
                         if (eff <= 12) {
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.11")));
+                            whisper(player, "warp.text.11");
                         } else if (eff <= 16) {
                             applyPotionWithoutCuratives(player, Config.potionVisExhaust, 5000, Math.min(3, warp / 15), true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.1")));
+                            whisper(player, "warp.text.1");
                         } else if (eff <= 20) {
                             applyPotionWithoutCuratives(player, Config.potionThaumarhia, Math.min(32000, 10 * warp), 0, true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.15")));
+                            whisper(player, "warp.text.15");
                         } else if (eff <= 24) {
                             PotionEffect pe = new PotionEffect(Config.potionUnnaturalHunger, 5000, Math.min(3, warp / 15), true, true);
                             pe.getCurativeItems().clear();
                             pe.addCurativeItem(new ItemStack(Items.ROTTEN_FLESH));
                             pe.addCurativeItem(new ItemStack(ConfigItems.itemZombieBrain));
                             applyEffectSafely(player, pe);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.2")));
+                            whisper(player, "warp.text.2");
                         } else if (eff <= 28) {
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.12")));
+                            whisper(player, "warp.text.12");
                         } else if (eff <= 32) {
                             spawnMist(player, warp, 1);
                         } else if (eff <= 36) {
                             applyPotionSafely(player, Config.potionBlurredVision, Math.min(32000, 10 * warp), 0, true);
                         } else if (eff <= 40) {
                             applyPotionWithoutCuratives(player, Config.potionSunScorned, 5000, Math.min(3, warp / 15), true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.5")));
+                            whisper(player, "warp.text.5");
                         } else if (eff <= 44) {
                             applyPotionSafely(player, MobEffects.REGENERATION, 1200, Math.min(3, warp / 15), true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.9")));
+                            whisper(player, "warp.text.9");
                         } else if (eff <= 48) {
                             applyPotionWithoutCuratives(player, Config.potionInfectiousVisExhaust, 6000, Math.min(3, warp / 15), false);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.1")));
+                            whisper(player, "warp.text.1");
                         } else if (eff <= 52) {
                             applyPotionSafely(player, MobEffects.NIGHT_VISION, Math.min(40 * warp, 6000), 0, true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.10")));
+                            whisper(player, "warp.text.10");
                         } else if (eff <= 56) {
                             applyPotionWithoutCuratives(player, Config.potionDeathGaze, 6000, Math.min(3, warp / 15), true);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.4")));
+                            whisper(player, "warp.text.4");
                         } else if (eff <= 60) {
                             suddenlySpiders(player, warp, false);
                         } else if (eff <= 64) {
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.13")));
+                            whisper(player, "warp.text.13");
                         } else if (eff <= 68) {
                             spawnMist(player, warp, warp / 30);
                         } else if (eff <= 72) {
@@ -131,17 +131,17 @@ public final class WarpEvents {
                                 syncWarp(player);
                                 PacketHandler.INSTANCE.sendTo(new PacketWarpMessage(player, (byte) 1, -1), (EntityPlayerMP) player);
                             }
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.14")));
+                            whisper(player, "warp.text.14");
                         } else if (eff <= 80) {
                             PotionEffect pe = new PotionEffect(Config.potionUnnaturalHunger, 6000, Math.min(3, warp / 15), true, true);
                             pe.getCurativeItems().clear();
                             pe.addCurativeItem(new ItemStack(Items.ROTTEN_FLESH));
                             pe.addCurativeItem(new ItemStack(ConfigItems.itemZombieBrain));
                             applyEffectSafely(player, pe);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.2")));
+                            whisper(player, "warp.text.2");
                         } else if (eff <= 84) {
                             grantResearch(player, warp / 10);
-                            player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.3")));
+                            whisper(player, "warp.text.3");
                         } else if (eff > 88) {
                             if (eff <= 92) {
                                 suddenlySpiders(player, warp, true);
@@ -154,7 +154,7 @@ public final class WarpEvents {
 
                 // Auto-complete research at high warp thresholds
                 if (actualwarp > 10 && !ThaumcraftApiHelper.isResearchComplete(player.getName(), "BATHSALTS") && !ThaumcraftApiHelper.isResearchComplete(player.getName(), "@BATHSALTS")) {
-                    player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.8")));
+                    whisper(player, "warp.text.8");
                     ResearchManager.addResearch(player, "@BATHSALTS");
                 }
                 if (actualwarp > 25 && !ThaumcraftApiHelper.isResearchComplete(player.getName(), "ELDRITCHMINOR")) {
@@ -216,7 +216,7 @@ public final class WarpEvents {
                 spawnGuardian(player);
             }
         }
-        player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.6")));
+        whisper(player, "warp.text.6");
     }
 
     private static void grantResearch(EntityPlayer player, int times) {
@@ -259,6 +259,13 @@ public final class WarpEvents {
         }
     }
 
+    /** Translated by the player's own game, not by the server. */
+    private static void whisper(EntityPlayer player, String key) {
+        ITextComponent text = new TextComponentTranslation(key);
+        text.getStyle().setColor(TextFormatting.DARK_PURPLE).setItalic(true);
+        player.sendMessage(text);
+    }
+
     private static void suddenlySpiders(EntityPlayer player, int warp, boolean real) {
         int spawns = Math.min(50, warp);
         for (int a = 0; a < spawns; a++) {
@@ -293,7 +300,7 @@ public final class WarpEvents {
             }
             player.world.spawnEntity(spider);
         }
-        player.sendMessage(new TextComponentString("\u00a75\u00a7o" + net.minecraft.util.text.translation.I18n.translateToLocal("warp.text.7")));
+        whisper(player, "warp.text.7");
     }
 
     /**

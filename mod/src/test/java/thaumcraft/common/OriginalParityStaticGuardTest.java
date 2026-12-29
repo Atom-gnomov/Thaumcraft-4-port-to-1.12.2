@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-/** Behaviour of the original that the port had lost (1.2.7.2). */
+/** Behaviour of the original that the port had lost (1.2.8.4). */
 public class OriginalParityStaticGuardTest {
 
     private static final String MAIN = "src/main/java/thaumcraft/";
@@ -44,6 +44,22 @@ public class OriginalParityStaticGuardTest {
         int serverOnly = source.indexOf("world.isRemote", tick);
         assertTrue(bounds > tick && bounds < serverOnly);
         assertTrue(source.contains("player.sendPlayerAbilities();"));
+    }
+
+    /** A dedicated server has no player language: it would answer in English. */
+    @Test
+    public void whispersAreTranslatedByTheClient() throws IOException {
+        String source = read("common/lib/WarpEvents.java");
+        assertTrue(source.contains("whisper(player, \"warp.text.2\");"));
+        assertTrue(!source.contains("translateToLocal"));
+    }
+
+    @Test
+    public void eatingBrainsWarps() throws IOException {
+        String source = read("common/items/ItemZombieBrain.java");
+        assertTrue(source.contains("super(4, 0.2F, true);"));
+        assertTrue(source.contains("Thaumcraft.addStickyWarpToPlayer(player, 1);"));
+        assertTrue(source.contains("Thaumcraft.addWarpToPlayer(player, 1 + world.rand.nextInt(3), true);"));
     }
 
     @Test

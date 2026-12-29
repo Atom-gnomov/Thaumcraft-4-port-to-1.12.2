@@ -57,6 +57,7 @@ import thaumcraft.common.lib.research.ScanManager;
 public class RenderEventHandler {
     private final REHNotifyHandler notifyHandler = new REHNotifyHandler();
     private final REHWandHandler wandHandler = new REHWandHandler();
+    private final REHRunicShieldHandler shieldHandler = new REHRunicShieldHandler();
     public static boolean resetShaders = false;
     private static int oldDisplayWidth = 0;
     private static int oldDisplayHeight = 0;
@@ -123,6 +124,7 @@ public class RenderEventHandler {
             return;
         }
         long time = System.nanoTime() / 1000000L;
+        this.shieldHandler.handleRunicShieldBar(mc, event.getResolution());
         this.notifyHandler.handleNotifications(mc, time, event.getResolution());
         this.wandHandler.handleCastingWandHud(mc, time, event);
         this.wandHandler.handleFociRadial(mc, time, event);

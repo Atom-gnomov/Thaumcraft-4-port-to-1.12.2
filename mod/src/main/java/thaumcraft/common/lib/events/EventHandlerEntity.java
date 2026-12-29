@@ -314,20 +314,30 @@ public class EventHandlerEntity {
 
     /**
      * Called every living entity tick (~20/sec per entity).
-     * - Calls WarpEvents.checkWarpEvent for players
+     * - Rolls a warp event for players once every 2000 ticks, as the original did
      * - Handles warp vomit/tick effects
      */
     @SubscribeEvent
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
+        if (event.getEntityLiving() instanceof EntityPlayer) {
+            // Both sides: the client flies the player and keeps its own hover flag.
+            EntityPlayer player = (EntityPlayer) event.getEntityLiving();
+            enforceHoverFlightBounds(player);
+        }
         if (event.getEntityLiving().world.isRemote) {
             return;
         }
 
         if (event.getEntityLiving() instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) event.getEntityLiving();
-            WarpEvents.checkWarpEvent(player);
+            if (!Config.wuss && player.ticksExisted > 0 && player.ticksExisted % 2000 == 0
+                    && !player.isPotionActive(Config.potionWarpWard)) {
+                WarpEvents.checkWarpEvent(player);
+            }
+            if (player.ticksExisted % 10 == 0 && player.isPotionActive(Config.potionDeathGaze)) {
+                WarpEvents.checkDeathGaze(player);
+            }
             applyTravellerHasteMovement(player);
-            enforceHoverFlightBounds(player);
         }
 
         if (event.getEntityLiving() instanceof EntityMob && !event.getEntityLiving().isDead) {
@@ -778,7 +788,12 @@ public class EventHandlerEntity {
                 && (player.capabilities.isFlying || Hover.getHover(player.getEntityId()))) {
             player.capabilities.isFlying = false;
             Hover.setHover(player.getEntityId(), false);
-            player.sendMessage(new TextComponentTranslation("tc.break.fly"));
+            if (!player.world.isRemote) {
+                player.sendPlayerAbilities();
+                TextComponentTranslation message = new TextComponentTranslation("tc.break.fly");
+                message.getStyle().setItalic(true).setColor(TextFormatting.GRAY);
+                player.sendMessage(message);
+            }
         }
 
         if (Hover.getHover(player.getEntityId())) {

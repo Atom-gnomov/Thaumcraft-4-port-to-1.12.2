@@ -20,7 +20,7 @@ public class EventHandlerEntityHoverBoundsStaticGuardTest {
         assertTrue(source.contains("private void enforceHoverFlightBounds(EntityPlayer player)"));
         assertTrue(source.contains("player.world.provider.getDimension() == Config.dimensionOuterId"));
         assertTrue(source.contains("Hover.setHover(player.getEntityId(), false);"));
-        assertTrue(source.contains("player.sendMessage(new TextComponentTranslation(\"tc.break.fly\"));"));
+        assertTrue(source.contains("new TextComponentTranslation(\"tc.break.fly\")"));
         assertTrue(source.contains("chest.getItem() != ConfigItems.itemHoverHarness"));
         assertTrue(lang.contains("tc.break.fly=Something disrupts your ability to fly."));
     }

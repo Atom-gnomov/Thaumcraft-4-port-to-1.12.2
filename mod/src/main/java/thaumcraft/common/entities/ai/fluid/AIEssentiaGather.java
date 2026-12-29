@@ -124,7 +124,7 @@ public class AIEssentiaGather extends EntityAIBase {
                 if (taken > 0) {
                     this.theGolem.essentiaAmount += taken;
                     this.theWorld.playSound(null, this.theGolem.getPosition(),
-                        net.minecraft.util.SoundEvent.REGISTRY.getObject(new net.minecraft.util.ResourceLocation("game.neutral.swim")),
+                        net.minecraft.init.SoundEvents.ENTITY_GENERIC_SWIM,
                         net.minecraft.util.SoundCategory.NEUTRAL, 0.05f,
                         1.0f + (this.theWorld.rand.nextFloat() - this.theWorld.rand.nextFloat()) * 0.3f);
                     this.theGolem.updateCarried();

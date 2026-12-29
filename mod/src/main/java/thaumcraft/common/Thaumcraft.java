@@ -349,22 +349,47 @@ public class Thaumcraft {
     // ---- Warp utilities ----
 
     public static void addWarpToPlayer(net.minecraft.entity.player.EntityPlayer player, int amount, boolean temporary) {
-        IPlayerKnowledge knowledge = player.getCapability(PlayerKnowledgeProvider.PLAYER_KNOWLEDGE, null);
-        if (knowledge != null) {
-            if (temporary) {
-                knowledge.addWarpTemp(amount);
-            } else {
-                knowledge.addWarpPerm(amount);
-            }
-            thaumcraft.common.lib.research.ResearchManager.syncWarp(player);
+        if (player.world.isRemote || amount == 0 || !temporary && amount < 0) {
+            return;
         }
+        IPlayerKnowledge knowledge = player.getCapability(PlayerKnowledgeProvider.PLAYER_KNOWLEDGE, null);
+        if (knowledge == null || amount < 0 && knowledge.getWarpTemp() <= 0) {
+            return;
+        }
+        if (temporary) {
+            knowledge.addWarpTemp(amount);
+        } else {
+            knowledge.addWarpPerm(amount);
+        }
+        warpChanged(player, knowledge, temporary ? 2 : 0, amount);
     }
 
     public static void addStickyWarpToPlayer(net.minecraft.entity.player.EntityPlayer player, int amount) {
+        if (player.world.isRemote || amount == 0) {
+            return;
+        }
         IPlayerKnowledge knowledge = player.getCapability(PlayerKnowledgeProvider.PLAYER_KNOWLEDGE, null);
-        if (knowledge != null) {
-            knowledge.addWarpSticky(amount);
+        if (knowledge == null || amount < 0 && knowledge.getWarpSticky() <= 0) {
+            return;
+        }
+        knowledge.addWarpSticky(amount);
+        warpChanged(player, knowledge, 1, amount);
+    }
+
+    /**
+     * Warp events are rolled against the counter, so every change of warp has to
+     * refill it, exactly as the original did. The player may still be loading:
+     * then there is nobody to send packets to yet.
+     */
+    private static void warpChanged(net.minecraft.entity.player.EntityPlayer player,
+                                    IPlayerKnowledge knowledge, int type, int amount) {
+        knowledge.setWarpCounter(knowledge.getTotalWarp());
+        if (player instanceof net.minecraft.entity.player.EntityPlayerMP
+                && ((net.minecraft.entity.player.EntityPlayerMP) player).connection != null) {
             thaumcraft.common.lib.research.ResearchManager.syncWarp(player);
+            thaumcraft.common.lib.network.PacketHandler.INSTANCE.sendTo(
+                    new thaumcraft.common.lib.network.playerdata.PacketWarpMessage((byte) type, amount),
+                    (net.minecraft.entity.player.EntityPlayerMP) player);
         }
     }
 

@@ -110,7 +110,7 @@ public class AIFish extends EntityAIBase {
         }
 
         theWorld.playSound(null, theGolem.getPosition(),
-            SoundEvent.REGISTRY.getObject(new ResourceLocation("random.bow")),
+            net.minecraft.init.SoundEvents.ENTITY_ARROW_SHOOT,
             SoundCategory.NEUTRAL, 0.5F,
             0.4F / (theWorld.rand.nextFloat() * 0.4F + 0.8F));
 
@@ -157,7 +157,7 @@ public class AIFish extends EntityAIBase {
                     theWorld.spawnEntity(entityitem);
                 }
                 if (this.bobber != null) {
-                    this.bobber.playSound(SoundEvent.REGISTRY.getObject(new ResourceLocation("random.splash")), 0.15F, 1.0F + (theWorld.rand.nextFloat() - theWorld.rand.nextFloat()) * 0.4F);
+                    this.bobber.playSound(net.minecraft.init.SoundEvents.ENTITY_GENERIC_SPLASH, 0.15F, 1.0F + (theWorld.rand.nextFloat() - theWorld.rand.nextFloat()) * 0.4F);
                     theWorld.setEntityState(this.bobber, EntityGolemBobber.STATUS_SPLASH_CATCH);
                     this.bobber.setDead();
                 }

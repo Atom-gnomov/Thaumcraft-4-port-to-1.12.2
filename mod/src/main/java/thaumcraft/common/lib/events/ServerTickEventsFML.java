@@ -156,6 +156,8 @@ public class ServerTickEventsFML {
                 continue;
             }
 
+            if (!BlockUtils.mayBreak(world, pos, vs.player)) continue;
+
             int fortune = 0;
             boolean silk = false;
             NonNullList<ItemStack> drops = NonNullList.create();

@@ -119,6 +119,9 @@ public final class KamiToolHandler {
                 || !isRightMaterial(state.getMaterial(), materialsListing)) {
             return;
         }
+        if (!thaumcraft.common.lib.utils.BlockUtils.mayBreak(world, pos, player)) {
+            return;
+        }
         // The original tests the *filter* block here, not the one it found.
         if (block == Blocks.BEDROCK
                 && ((world.provider.isSurfaceWorld() && pos.getY() < 5)

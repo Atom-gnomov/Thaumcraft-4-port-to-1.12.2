@@ -156,6 +156,19 @@ public class BlockUtils {
         return false;
     }
 
+    /**
+     * Asks other mods whether this player may take the block. Anything that removes a block without
+     * going through {@link #harvestBlock} has to ask, or protection mods never hear about it.
+     */
+    public static boolean mayBreak(World world, BlockPos pos, EntityPlayer player) {
+        if (world.isRemote || !(player instanceof EntityPlayerMP)) return true;
+        EntityPlayerMP server = (EntityPlayerMP) player;
+        if (server.connection != null) {
+            return ForgeHooks.onBlockBreakEvent(world, server.interactionManager.getGameType(), server, pos) >= 0;
+        }
+        return !MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(world, pos, world.getBlockState(pos), player));
+    }
+
     public static boolean harvestBlock(World world, BlockPos pos, @Nullable EntityPlayer player) {
         if (world == null || world.isRemote) return false;
         IBlockState state = world.getBlockState(pos);

@@ -25,6 +25,7 @@ import net.minecraftforge.common.ForgeHooks;
 import thaumcraft.api.BlockCoordinates;
 import thaumcraft.api.IArchitect;
 import thaumcraft.api.IRepairable;
+import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.Thaumcraft;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.lib.CreativeTabThaumcraft;
@@ -185,7 +186,7 @@ public class ItemElementalShovel extends ItemSpade implements IRepairable, IArch
                     if (!ForgeHooks.isToolEffective(world, target, stack) && !isEffectiveAgainst(targetState.getBlock())) {
                         continue;
                     }
-                    if (world.destroyBlock(target, true)) {
+                    if (BlockUtils.harvestBlock(world, target, (EntityPlayer) entity)) {
                         stack.damageItem(1, entity);
                     }
                 }

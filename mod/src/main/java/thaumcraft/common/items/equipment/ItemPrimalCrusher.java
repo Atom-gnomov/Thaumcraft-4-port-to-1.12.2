@@ -18,6 +18,7 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
 import thaumcraft.api.IRepairable;
 import thaumcraft.api.IWarpingGear;
+import thaumcraft.common.lib.utils.BlockUtils;
 import thaumcraft.common.config.ConfigBlocks;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.items.ItemResource;
@@ -102,7 +103,7 @@ public class ItemPrimalCrusher extends ItemTool implements IRepairable, IWarping
                     if (target.equals(pos) || !world.isBlockModifiable((EntityPlayer) entity, target)) continue;
                     IBlockState targetState = world.getBlockState(target);
                     if (!this.isEffectiveAgainst(targetState) || targetState.getBlockHardness(world, target) < 0.0F) continue;
-                    if (world.destroyBlock(target, true)) {
+                    if (BlockUtils.harvestBlock(world, target, (EntityPlayer) entity)) {
                         stack.damageItem(1, entity);
                     }
                 }

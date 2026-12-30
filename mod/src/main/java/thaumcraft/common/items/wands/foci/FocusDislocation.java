@@ -139,6 +139,7 @@ public class FocusDislocation extends ItemFocusBasic {
         if (block != Blocks.AIR
                 && !ThaumcraftApi.portableHoleBlackList.contains(block)
                 && state.getBlockHardness(world, pos) != -1.0F
+                && thaumcraft.common.lib.utils.BlockUtils.mayBreak(world, pos, player)
                 && wand.consumeAllVis(wandStack, player, getCost(tile), true, false)) {
             if (!world.isRemote) {
                 storePickedBlock(wandStack, block, block.getMetaFromState(state), tile);

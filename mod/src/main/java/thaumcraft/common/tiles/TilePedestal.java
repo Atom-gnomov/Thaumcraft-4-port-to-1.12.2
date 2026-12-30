@@ -74,8 +74,10 @@ implements ISidedInventory {
         }
     }
 
+    /** Как в оригинале, мимо предела в одну вещь: рецепт может давать сразу несколько. */
     public void setInventorySlotContentsFromInfusion(int index, ItemStack stack) {
-        this.setInventorySlotContents(index, stack);
+        inventory[0] = stack == null ? ItemStack.EMPTY : stack;
+        this.markDirtyAndSync();
         if (this.world != null && !this.world.isRemote) {
             this.world.addBlockEvent(this.pos, this.world.getBlockState(this.pos).getBlock(), 12, 0);
         }

@@ -154,6 +154,14 @@ public class ResearchManager {
         String key = normalizeUsername(username);
         if (key == null) return null;
 
+        if (FMLCommonHandler.instance().getEffectiveSide().isClient()) {
+            // The book asks from the client thread. In single player the server copy lives in the
+            // same process, and reading it here while the server changes it crashed the game.
+            EntityPlayer self = Thaumcraft.proxy.getClientPlayer();
+            return self != null && key.equals(normalizeUsername(self.getName()))
+                    ? self.getCapability(PlayerKnowledgeProvider.PLAYER_KNOWLEDGE, null) : null;
+        }
+
         EntityPlayer player = findPlayer(username);
         if (player != null) {
             IPlayerKnowledge knowledge = player.getCapability(PlayerKnowledgeProvider.PLAYER_KNOWLEDGE, null);

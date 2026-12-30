@@ -38,7 +38,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.oredict.OreDictionary;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
-import thaumcraft.api.IGoggles;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectContainer;
@@ -344,9 +343,7 @@ public class RenderEventHandler {
             return false;
         }
         ItemStack helmet = player.inventory.armorInventory.get(3);
-        return !helmet.isEmpty()
-                && helmet.getItem() instanceof IGoggles
-                && ((IGoggles) helmet.getItem()).showIngamePopups(helmet, player);
+        return thaumcraft.api.GogglesHelper.showsPopups(helmet, player);
     }
 
     private static void renderGogglesNodeTags(float partialTicks, EntityPlayer player) {

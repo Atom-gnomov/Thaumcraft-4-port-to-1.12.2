@@ -66,7 +66,7 @@ public class FXBeamPower extends FXBeam {
         Entity viewer = Minecraft.getMinecraft().getRenderViewEntity();
         if (viewer instanceof EntityPlayer) {
             ItemStack helm = ((EntityPlayer) viewer).inventory.armorInventory.get(3);
-            if (!helm.isEmpty() && helm.getItem() instanceof IRevealer) {
+            if (helm.getItem() instanceof IRevealer || thaumcraft.api.GogglesHelper.isBuiltIn(helm)) {
                 opmod = 1.0F;
             }
         }

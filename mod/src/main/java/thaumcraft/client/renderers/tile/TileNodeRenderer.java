@@ -14,7 +14,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.ResourceLocation;
-import thaumcraft.api.nodes.IRevealer;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.nodes.INode;
@@ -68,8 +67,7 @@ public class TileNodeRenderer extends TileEntitySpecialRenderer<TileEntity> {
         } else if (viewer instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) viewer;
             ItemStack helmet = player.inventory.armorInventory.get(3);
-            if (!helmet.isEmpty() && helmet.getItem() instanceof IRevealer
-                    && ((IRevealer) helmet.getItem()).showNodes(helmet, viewer)) {
+            if (thaumcraft.api.GogglesHelper.showsNodes(helmet, viewer)) {
                 visible = true;
                 depthIgnore = true;
             } else {
